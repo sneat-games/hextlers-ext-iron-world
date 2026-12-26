@@ -1,0 +1,17 @@
+{
+  "id": "iron-world",
+  "revision": 1,
+  "provides": ["terrain.iron@1"],
+  "requires": ["match.local@2"],
+  "rule": "iron-world#req:iron",
+  "action": {
+    "name": "iron",
+    "inputs": [["city", "recruit", "other"], ["funded", "short"]],
+    "accept": "allowed",
+    "reject": ["short"],
+    "event": "iron.allowed",
+    "metric": "iron.permissions"
+  },
+  "proofs": ["success", "rejection", "once"],
+  "successes": 4
+}
