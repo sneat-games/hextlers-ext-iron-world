@@ -1,6 +1,6 @@
 # Iron World for Hextlers
 
-The desert becomes the board’s only iron mountain. With Standard pack revision 13 it produces on **7**, before anyone checks hand limits. A settlement earns one iron. A city or metropolis earns two. A farm linked to the mountain adds one for its owner. No other tile pays on a seven.
+With Iron World enabled, the desert becomes the board’s only iron mountain. Choosing a replacement base resource instead turns off Iron World. With Standard pack revision 13 it produces on **7**, before anyone checks hand limits. A settlement earns one iron. A city or metropolis earns two. A farm linked to the mountain adds one for its owner. No other tile pays on a seven.
 
 If you hold seven cards and earn one iron, you now have eight. With no wall you must discard four. With one wall your limit is nine and you keep all eight.
 
