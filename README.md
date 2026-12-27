@@ -1,6 +1,8 @@
 # Iron World for Hextlers
 
-Every player starts with one iron. Spend it to upgrade a settlement to a city or recruit a new knight. Both moves cost **one extra iron**. To earn more, build beside iron terrain. A matching roll pays each adjacent owner one iron. Promoting an existing knight costs no iron.
+The central desert becomes the board’s only iron mountain. It produces on a roll of **5**. Every other tile keeps its terrain and number.
+
+Every player starts with one iron. Spend it to upgrade a settlement to a city or recruit a new knight. Both moves cost **one extra iron**. To earn more, build beside the iron mountain. Your settlements and cities collect iron when it produces. Promoting an existing knight costs no iron.
 
 This optional [Hextlers](https://github.com/sneat-games/hextlers) pack requires Standard's `match.local@2` interface and can run alongside Farm. See the [rules](spec/features/iron-world/README.md), [manifest](pack/manifest.json), [Starlark policy](pack/iron.star) and [Lean model](pack/Iron.lean). The game selects reviewed revisions and owns all match debits.
 
