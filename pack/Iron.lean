@@ -40,12 +40,16 @@ def decision : Decision → String
 
 def slot (openSlot : Bool) : String := if openSlot then "ready" else "spent"
 
-def ironTiles : List Nat := [3,6,12,15]
+def ironTiles (placed : Bool) : List Nat :=
+  if placed then [9] else [3,6,12,15]
+
+theorem placedCentreOnly (tile : Nat) :
+    tile ∈ ironTiles true ↔ tile = 9 := by simp [ironTiles]
 
 def main (args : List String) : IO Unit := do
   let kinds := [Kind.city, Kind.recruit, Kind.other]
-  if args == ["setup"] then
-    IO.println (ironTiles.map fun i => [i, 3])
+  if args == ["setup"] || args == ["placed"] then
+    IO.println ((ironTiles (args == ["placed"])).map fun i => [i, 3])
     IO.println (kinds.map cost)
     for count in [2,3,4] do
       IO.println (List.replicate count (1 : Nat))

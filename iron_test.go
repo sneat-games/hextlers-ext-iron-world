@@ -74,19 +74,34 @@ func TestPermissions(t *testing.T) {
 
 // specscore:verifies feature/iron-world#ac:iron
 func TestBoardCallbacks(t *testing.T) {
+	for _, mode := range []string{"setup", "placed"} {
+		t.Run(mode, func(t *testing.T) { checkCallbacks(t, mode) })
+	}
+}
+
+func checkCallbacks(t *testing.T, mode string) {
+	t.Helper()
 	th, g := policy(t)
+	g["placed"] = starlark.Bool(mode == "placed")
 	const fixture = `
 def exercise():
     starts = []
     summaries = []
     for count in [2,3,4]:
-        costs = {"city":[1,3,0,0],"recruit":[1,1,0,0],"promote":[0,2,0,0],"farm":[1,1,1,0]}
+        tail = [2,0] if placed else []
+        costs = {"city":[1,3,0,0]+tail,"recruit":[1,1,0,0]+tail,"promote":[0,2,0,0]+tail,"farm":[1,1,1,0]+tail}
         seats = range(1, count+1)
-        s = {"bank":[[]]+[[p,2,1,0] for p in seats],"cost":costs}
+        s = {"bank":[[]]+[[p,2,1,0]+tail for p in seats],"cost":costs}
+        if placed:
+            s["opening"] = 0
+            s["terrain"] = [[0,8]]*9 + [[-1,0]] + [[1,6]]*9
         terrain = setup(s)
-        if costs != {"city":[1,3,0,1],"recruit":[1,1,0,1],"promote":[0,2,0,0],"farm":[1,1,1,0]}:
+        if costs != {"city":[1,3,0,1]+tail,"recruit":[1,1,0,1]+tail,"promote":[0,2,0,0]+tail,"farm":[1,1,1,0]+tail}:
             fail("bad cost")
-        if s["bank"] != [[]]+[[p,2,1,1] for p in seats] or terrain != {3:3,6:3,12:3,15:3}:
+        if placed and s["terrain"] != [[0,8]]*9 + [[-1,0]] + [[1,6]]*9:
+            fail("only Standard applies the overlay")
+        expected = {9:3} if placed else {3:3,6:3,12:3,15:3}
+        if s["bank"] != [[]]+[[p,2,1,1]+tail for p in seats] or terrain != expected:
             fail("bad resources")
         summaries = [[[i,terrain[i]] for i in sorted(terrain)], [costs[k][3] for k in ["city","recruit","promote"]]]
         starts.append([s["bank"][p][3] for p in seats])
@@ -115,7 +130,7 @@ summary = exercise()
 	if err != nil {
 		t.Fatal(err)
 	}
-	rows := model(t, "setup")
+	rows := model(t, mode)
 	expected := "[" + strings.Join(rows, ", ") + "]"
 	if result["summary"].String() != expected {
 		t.Fatalf("%v vs %s", result["summary"], expected)
