@@ -21,7 +21,7 @@ A player who spends the last iron on a city needs another source before recruiti
 
 #### REQ: iron
 
-Enable this optional module only with the Standard provider of `match.local@2`. The rules described here for placed boards require Standard pack revision 13 or a compatible successor. Earlier revisions of the same interface used a different token. Standard supplies resource lists beginning with wood, stone, brick and iron. For two, three or four seats (four by default), give each seat one iron at setup and add one iron to the city and recruit costs. Preserve all other resource entries.
+Enable this optional module only with the Standard provider of `match.local@2`. The rules described here for placed boards require Standard pack revision 13 or a compatible successor. Earlier revisions of the same interface used a different token. Standard supplies resource lists beginning with wood, stone, brick and iron. For two, three or four seats (four by default), `setup` gives each seat one iron and adds one iron to the city and recruit costs. In a placed game Standard has the last word on the starting hand and removes this iron when the host does not choose **1 of each resource**. Preserve all other resource entries.
 
 On boards with placement (the `opening` key exists, including zero), return exactly `{9: 3}`. Standard pack revision 13 initially puts the only iron mountain in the centre and assigns it a 7 with six probability dots. Standard then moves it to the selected desert position and resolves the other numbers. A replacement base resource on 5 disables Iron World. Legacy single-die boards without placement retain iron at zero-based tiles 3, 6, 12 and 15 and their original numbers.
 
@@ -41,7 +41,7 @@ For a ready slot, propose `allowed` for `city` and `recruit` if funded, otherwis
 
 ## Open Questions
 
-How often does a seat without access to the iron mountain need to trade after spending its starting iron?
+How often does a seat without access to the iron mountain need to trade after spending its starting iron, or when it starts without iron?
 
 ---
 *This document follows the https://specscore.org/feature-specification*
